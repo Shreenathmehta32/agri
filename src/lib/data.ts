@@ -99,7 +99,7 @@ export const mockCropPrices: CropPrice[] = [
   { id: '83', name: 'Sorghum', variety: 'M-35-1', mandi: 'Vijayapura, Karnataka', ...generatePrice(2600), date: format(new Date(), 'yyyy-MM-dd') },
   { id: '84', name: 'Pomegranate', variety: 'Ganesh', mandi: 'Ahmednagar, Maharashtra', ...generatePrice(9000), date: format(new Date(), 'yyyy-MM-dd') },
   { id: '85', name: 'Lemon', variety: 'Eureka', mandi: 'Nagpur, Maharashtra', ...generatePrice(4200), date: format(new Date(), 'yyyy-MM-dd') },
-  { id: '86', 'id': '86', name: 'Okra', variety: 'Arka Anamika', mandi: 'Vijayawada, Andhra Pradesh', ...generatePrice(2700), date: format(new Date(), 'yyyy-MM-dd') },
+  { id: '86', name: 'Okra', variety: 'Arka Anamika', mandi: 'Vijayawada, Andhra Pradesh', ...generatePrice(2700), date: format(new Date(), 'yyyy-MM-dd') },
   { id: '87', name: 'Cabbage', variety: 'Pride of India', mandi: 'Kolkata, West Bengal', ...generatePrice(900), date: format(new Date(), 'yyyy-MM-dd') },
   { id: '88', name: 'Cauliflower', variety: 'Early Kunwari', mandi: 'Delhi', ...generatePrice(1300), date: format(new Date(), 'yyyy-MM-dd') },
   { id: '89', name: 'Brinjal', variety: 'Pusa Kranti', mandi: 'Jaipur, Rajasthan', ...generatePrice(1400), date: format(new Date(), 'yyyy-MM-dd') },

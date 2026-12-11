@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,16 +23,13 @@ interface AnimatedGridProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function AnimatedGrid({ children, className, ...props }: AnimatedGridProps) {
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="show"
+    <div
       className={className}
       {...props}
     >
       {React.Children.map(children, (child) => (
-        <motion.div variants={itemVariants}>{child}</motion.div>
+        <div>{child}</div>
       ))}
-    </motion.div>
+    </div>
   );
 }

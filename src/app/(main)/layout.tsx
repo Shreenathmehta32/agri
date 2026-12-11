@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation"
 import { MainNav } from "@/components/main-nav"
 import {
   Sidebar,
@@ -13,7 +12,6 @@ import {
   SidebarFooter
 } from "@/components/ui/sidebar"
 import { Sprout } from "lucide-react"
-import { motion } from "framer-motion"
 import { WelcomeDialog } from "@/components/welcome-dialog";
 
 export default function MainLayout({
@@ -21,7 +19,6 @@ export default function MainLayout({
 }: {
   children: React.ReactNode
 }) {
-  const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -48,16 +45,11 @@ export default function MainLayout({
         </SidebarFooter>
       </Sidebar>
       <SidebarInset className="flex min-h-screen flex-col bg-background/95 supports-[backdrop-filter]:bg-background/60 supports-[backdrop-filter]:backdrop-blur-xl">
-         <motion.div
-            key={pathname}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 15 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+         <div
             className="flex-grow flex flex-col"
           >
             {children}
-          </motion.div>
+          </div>
           {isClient && <WelcomeDialog />}
       </SidebarInset>
     </SidebarProvider>

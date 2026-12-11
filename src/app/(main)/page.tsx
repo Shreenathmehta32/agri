@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/card";
 import { Header } from "@/components/header";
 import { useLanguage } from "@/contexts/language-context";
-import { placeholderImages } from '@/lib/placeholder-images.json';
+import imageData from "@/lib/placeholder-images.json";
+const { placeholderImages } = imageData;
 import { DashboardChart } from "@/components/dashboard-chart";
 import { AnimatedGrid } from "@/components/animated-grid";
 import { Footer } from "@/components/footer";

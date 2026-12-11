@@ -23,7 +23,8 @@ import { getWeatherData } from "@/services/weather-service";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/contexts/language-context";
 import { Button } from "@/components/ui/button";
-import { placeholderImages } from "@/lib/placeholder-images.json";
+import imageData from "@/lib/placeholder-images.json";
+const { placeholderImages } = imageData;
 
 type IconMap = {
   [key: string]: React.ReactNode;
@@ -121,7 +122,8 @@ export default function WeatherPage() {
                 title: t({ en: "Location Access Denied", ml: "ലൊക്കേഷൻ ആക്സസ് നിഷേധിച്ചു", hi: "स्थान पहुंच से इनकार कर दिया" }),
                 description: t({ en: "Please enable location services in your browser settings to see local weather.", ml: "പ്രാദേശിക കാലാവസ്ഥ കാണുന്നതിന് നിങ്ങളുടെ ബ്രൗസർ ക്രമീകരണങ്ങളിൽ ലൊക്കേഷൻ സേവനങ്ങൾ പ്രവർത്തനക്ഷമമാക്കുക.", hi: "स्थानीय मौसम देखने के लिए कृपया अपनी ब्राउज़र सेटिंग्स में स्थान सेवाओं को सक्षम करें।" }),
             });
-        }
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
     );
 };
 

@@ -22,7 +22,8 @@ import { getWeatherData } from "@/services/weather-service";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/contexts/language-context";
 import { Button } from "./ui/button";
-import { placeholderImages } from "@/lib/placeholder-images.json";
+import imageData from "@/lib/placeholder-images.json";
+const { placeholderImages } = imageData;
 
 const iconMap: { [key: string]: React.ReactNode } = {
   "01d": <Sun className="h-6 w-6 text-yellow-400" />,
@@ -77,7 +78,8 @@ export function WeatherSummaryCard() {
       },
       () => {
         setLocationStatus('denied');
-      }
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
     );
   };
   
@@ -127,7 +129,7 @@ export function WeatherSummaryCard() {
                     <p className="text-white/80 mt-1">{t({en: "Enable location to see local weather.", hi: "स्थानीय मौसम देखने के लिए स्थान सक्षम करें।", ml: "പ്രാദേശിക കാലാവസ്ഥ കാണാൻ ലൊക്കേഷൻ പ്രവർത്തനക്ഷമമാക്കുക.", ta: "உள்ளூர் வானிலை பார்க்க இருப்பிடத்தை இயக்கவும்.", te: "స్థానిక వాతావరణాన్ని చూడటానికి లొకేషన్‌ను ప్రారంభించండి.", kn: "ಸ್ಥಳೀಯ ಹವಾಮಾನವನ್ನು ನೋಡಲು ಸ್ಥಳವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.", bn: "স্থানীয় আবহাওয়া দেখতে অবস্থান সক্ষম করুন।", mr: "स्थानिक हवामान पाहण्यासाठी स्थान सक्षम करा.", gu: "સ્થાનિક હવામાન જોવા માટે સ્થાન સક્ષમ કરો.", pa: "ਸਥਾਨਕ ਮੌਸਮ ਦੇਖਣ ਲਈ ਸਥਾਨ ਨੂੰ ਸਮਰੱਥ ਕਰੋ।"})}</p>
                 </div>
                 <Button variant="link" className="p-0 h-auto text-white justify-start" onClick={(e) => { e.preventDefault(); handleGetLocation(); }}>
-                    {locationStatus === 'loading' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <MapPin className="mr-2 h-4 w-4"/>}
+                    <MapPin className="mr-2 h-4 w-4"/>
                     {t({en: "Enable Location", hi: "स्थान सक्षम करें", ml: "ലൊക്കേഷൻ പ്രവർത്തനക്ഷമമാക്കുക", ta: "இருப்பிடத்தை இயக்கு", te: "స్థానాన్ని ప్రారంభించు", kn: "ಸ್ಥಳವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ", bn: "অবস্থান সক্ষম করুন", mr: "स्थान सक्षम करा", gu: "સ્થાન સક્ષમ કરો", pa: "ਸਥਾਨ ਸਮਰੱਥ ਕਰੋ"})}
                 </Button>
             </div>
